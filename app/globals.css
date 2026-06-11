@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf6ee;
+  --foreground: #332b27;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(214, 183, 142, 0.18), transparent 32rem),
+    linear-gradient(180deg, #fbf6ee 0%, #f6eee3 46%, #fbf8f2 100%);
+  color: var(--foreground);
+  font-family: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline-offset: 2px;
+}
+
+@layer components {
+  .studio-page {
+    @apply min-h-screen bg-[#fbf6ee] text-[#332b27];
+  }
+
+  .studio-shell {
+    @apply mx-auto max-w-6xl px-4 sm:px-6;
+  }
+
+  .studio-card {
+    @apply rounded-2xl border border-[#e9dccb] bg-[#fffdf8]/90 shadow-[0_20px_60px_rgba(74,55,43,0.08)];
+  }
+
+  .studio-card-muted {
+    @apply rounded-2xl border border-[#eaded0] bg-[#f7efe4]/80 shadow-[0_18px_48px_rgba(74,55,43,0.06)];
+  }
+
+  .studio-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-[#9f6f58];
+  }
+
+  .studio-heading {
+    @apply font-semibold leading-tight tracking-normal text-[#332b27];
+  }
+
+  .studio-copy {
+    @apply leading-7 text-[#6f625b];
+  }
+
+  .studio-button {
+    @apply inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold transition disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .studio-button-primary {
+    @apply inline-flex h-12 items-center justify-center rounded-full bg-[#3a302b] px-6 text-sm font-semibold text-[#fffaf3] shadow-[0_12px_30px_rgba(58,48,43,0.18)] transition hover:bg-[#4a3a33] disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .studio-button-secondary {
+    @apply inline-flex h-12 items-center justify-center rounded-full border border-[#d8c5aa] bg-[#fffdf8]/80 px-6 text-sm font-semibold text-[#3a302b] transition hover:border-[#b8965e] hover:bg-white disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .studio-input {
+    @apply h-12 w-full rounded-2xl border border-[#ddcdb8] bg-[#fffdf8] px-4 text-base text-[#332b27] shadow-inner shadow-[#d6b78e]/5 outline-none transition placeholder:text-[#9d8f84] focus:border-[#b8965e] focus:ring-2 focus:ring-[#d6b78e]/25;
+  }
+
+  .studio-textarea {
+    @apply min-h-24 w-full rounded-2xl border border-[#ddcdb8] bg-[#fffdf8] px-4 py-3 text-base text-[#332b27] shadow-inner shadow-[#d6b78e]/5 outline-none transition placeholder:text-[#9d8f84] focus:border-[#b8965e] focus:ring-2 focus:ring-[#d6b78e]/25;
+  }
+
+  .studio-badge {
+    @apply rounded-full border border-[#decdb6] bg-[#f5eadc] px-3 py-1 text-xs font-semibold text-[#7a5a3a];
+  }
+
+  .studio-empty {
+    @apply rounded-2xl border border-dashed border-[#d8c5aa] bg-[#fffaf3]/75 p-6 text-sm leading-6 text-[#6f625b];
+  }
+
+  .studio-admin-bg {
+    @apply min-h-screen bg-[#f7f0e7] text-[#332b27];
+  }
+}

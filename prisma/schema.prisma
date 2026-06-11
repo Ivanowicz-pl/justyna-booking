@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum BookingSource {
+  PUBLIC
+  ADMIN
+}
+
+enum EmailType {
+  ADMIN_BOOKING_NOTIFICATION
+  CLIENT_BOOKING_CONFIRMATION
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Service {
+  id                  String    @id @default(cuid())
+  name                String
+  description         String?
+  durationMinutes     Int
+  bufferMinutes       Int       @default(0)
+  priceFromCents      Int
+  bookableOnline      Boolean   @default(true)
+  requiresConsultation Boolean  @default(false)
+  consultationMessage String?
+  isActive            Boolean   @default(true)
+  displayOrder        Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  bookings            Booking[]
+
+  @@index([isActive, bookableOnline, displayOrder])
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  serviceId     String
+  service       Service       @relation(fields: [serviceId], references: [id])
+  clientName    String
+  clientPhone   String
+  clientEmail   String?
+  clientMessage String?
+  inspirationImageUrl String?
+  currentHairImageUrl String?
+  adminNote     String?
+  colorFormulaNote String?
+  startsAt      DateTime
+  endsAt        DateTime
+  status        BookingStatus @default(CONFIRMED)
+  source        BookingSource @default(PUBLIC)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  cancelledAt   DateTime?
+  emailLogs     EmailLog[]
+
+  @@index([startsAt])
+  @@index([endsAt])
+  @@index([status])
+  @@index([serviceId])
+  @@index([startsAt, endsAt, status])
+}
+
+model WorkingHour {
+  id           String   @id @default(cuid())
+  weekday      Int
+  startMinutes Int
+  endMinutes   Int
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([weekday, isActive])
+}
+
+model BlockedTime {
+  id        String   @id @default(cuid())
+  startsAt  DateTime
+  endsAt    DateTime
+  reason    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([startsAt, endsAt])
+}
+
+model EmailLog {
+  id        String      @id @default(cuid())
+  bookingId String?
+  booking   Booking?    @relation(fields: [bookingId], references: [id])
+  recipient String
+  subject   String
+  type      EmailType
+  resendId  String?
+  status    EmailStatus
+  errorMessage String?
+  createdAt DateTime    @default(now())
+
+  @@index([bookingId])
+  @@index([status])
+}
